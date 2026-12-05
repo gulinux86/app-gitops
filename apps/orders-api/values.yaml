@@ -1,0 +1,9 @@
+# orders-api (github.com/gulinux86/orders-api), team platform, onboarded by platform-gitops'
+# onboard-app. Platform defaults from charts/service; only what is its own here.
+#
+# `image:` is written by the service's release pipeline (ci-templates'
+# service-release): every push to its main opens a pull request changing it.
+image: 889384902110.dkr.ecr.us-east-1.amazonaws.com/apps/orders-api:01b394077aba@sha256:5893b49cf85d600b96f39b80966a984723958d9b2dba3ca1c7d1768742d5be99
+
+route:
+  path: /orders-api

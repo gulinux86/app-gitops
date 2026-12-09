@@ -1,0 +1,12 @@
+# This repository in the platform's catalog (Backstage, GitHub discovery).
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: app-gitops
+  description: "How every application runs: the service chart and each application's values, deployed by Argo CD."
+  annotations:
+    github.com/project-slug: gulinux86/app-gitops
+spec:
+  type: gitops
+  owner: platform
+  lifecycle: production

@@ -6,7 +6,13 @@ metadata:
   description: "How every application runs: the service chart and each application's values, deployed by Argo CD."
   annotations:
     github.com/project-slug: gulinux86/app-gitops
+    backstage.io/techdocs-ref: dir:.
+  links:
+    - url: https://github.com/gulinux86/app-gitops/actions
+      title: GitHub Actions
+      icon: github
 spec:
   type: gitops
   owner: platform
   lifecycle: production
+  system: platform

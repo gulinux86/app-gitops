@@ -5,7 +5,7 @@
 # `image:` is written by the service's release pipeline (ci-templates'
 # service-release): every push to its main opens a pull request here changing this
 # one line. Everything else is reviewed by people.
-image: 889384902110.dkr.ecr.us-east-1.amazonaws.com/apps/hello-api:b1c14159dcf4@sha256:dde4e8bfb0fb65f883507b6e0b90791d08fd08b9d6fdd26b3ff304f1ee242a82
+image: 889384902110.dkr.ecr.us-east-1.amazonaws.com/apps/hello-api:78e497e479a3@sha256:d024d63c2899495bcfd14d336fa5cb3a49fff9f4f1931222db7b3348754d2fc8
 
 route:
   path: /hello

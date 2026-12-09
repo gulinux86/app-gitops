@@ -1,0 +1,9 @@
+# payments-api (github.com/gulinux86/payments-api), team platform, onboarded by platform-gitops'
+# onboard-app. Platform defaults from charts/service; only what is its own here.
+#
+# `image:` is written by the service's release pipeline (ci-templates'
+# service-release): every push to its main opens a pull request changing it.
+image: 889384902110.dkr.ecr.us-east-1.amazonaws.com/apps/payments-api:cea7e1484af3@sha256:d4e40a62fb5457082540b18df2c281518cb265d5f1609435aabd5f96c8cffa4f
+
+route:
+  path: /payments-api

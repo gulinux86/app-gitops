@@ -11,11 +11,12 @@ spec:
     - name: {{ .Values.route.gateway.name }}
       namespace: {{ .Values.route.gateway.namespace }}
   rules:
+    {{- range (prepend (.Values.route.additionalPaths | default list) .Values.route.path) }}
     - matches:
         - path:
             type: PathPrefix
-            value: {{ .Values.route.path }}
-      {{- if .Values.route.rewrite }}
+            value: {{ . }}
+      {{- if $.Values.route.rewrite }}
       # The prefix selects the route; the service sees paths from /.
       filters:
         - type: URLRewrite
@@ -25,5 +26,6 @@ spec:
               replacePrefixMatch: /
       {{- end }}
       backendRefs:
-        - name: {{ include "service.name" . }}
+        - name: {{ include "service.name" $ }}
           port: 80
+    {{- end }}

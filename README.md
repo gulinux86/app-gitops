@@ -87,6 +87,40 @@ pushing:
 helm template orders charts/service -f apps/orders/values.yaml -n app-orders
 ```
 
+### Routes and health checks
+
+More paths to the same service go in `route.additionalPaths`; each becomes its own
+rule of the one HTTPRoute, with the same rewrite. The probes are the pod's, not a
+path's — whichever path a request arrived on, the same `readiness` and `liveness`
+decide whether the pod gets it:
+
+```yaml
+route:
+  path: /orders
+  additionalPaths: [/orders-v2]
+port: 8080
+readiness:
+  path: /ready
+liveness:
+  path: /live
+```
+
+Every path must be free on the gateway: CI refuses two routes claiming one. From
+Backstage, "Rotas e health checks" writes these fields.
+
+### Environment variables
+
+Plain configuration — not secrets — goes in `env`, as in a Deployment:
+
+```yaml
+env:
+  - name: LOG_LEVEL
+    value: debug
+```
+
+From Backstage, "Variável de ambiente" adds, changes or removes one. Values are
+in Git: anything sensitive belongs in `secrets` below.
+
 ### Secrets
 
 A value from AWS Secrets Manager reaches the container as an environment variable:

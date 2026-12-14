@@ -36,14 +36,40 @@
       "required": ["path"],
       "properties": {
         "path": { "type": "string", "pattern": "^/[A-Za-z0-9/_.-]*$" },
+        "additionalPaths": {
+          "type": "array",
+          "uniqueItems": true,
+          "maxItems": 10,
+          "items": { "type": "string", "pattern": "^/[A-Za-z0-9/_.-]*$" }
+        },
         "rewrite": { "type": "boolean" }
       }
     },
     "readiness": {
       "type": "object",
       "properties": {
+        "path": { "type": "string", "pattern": "^/[A-Za-z0-9/_.-]*$" },
         "initialDelaySeconds": { "type": "integer", "minimum": 0 },
+        "periodSeconds": { "type": "integer", "minimum": 1 },
+        "failureThreshold": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "liveness": {
+      "type": "object",
+      "properties": {
+        "path": { "type": "string", "pattern": "^/[A-Za-z0-9/_.-]*$" },
         "periodSeconds": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "env": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "properties": {
+          "name": { "type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]*$" },
+          "value": { "type": "string" }
+        }
       }
     },
     "secrets": {

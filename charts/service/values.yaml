@@ -77,8 +77,14 @@ port: 8080
 
 # The path the platform gateway routes to this service. Matched as a prefix and
 # stripped before the request reaches the pod, unless `rewrite` is false.
+#
+# additionalPaths: more prefixes to the same service, each its own rule with the
+# same rewrite. Health checks are not per path: the probes below run against the
+# pod, whichever path a request came in on. Every path must be unique on the
+# gateway — app-gitops' CI refuses two routes claiming one.
 route:
   path: ""
+  additionalPaths: []
   rewrite: true
   # The shared gateway, provisioned by platform-gitops. A route attaches only from a
   # namespace the platform labelled `gateway-access: "true"`.

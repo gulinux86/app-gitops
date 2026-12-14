@@ -3,7 +3,7 @@
 #
 # `image:` is written by the service's release pipeline (ci-templates'
 # service-release): every push to its main opens a pull request changing it.
-image: 889384902110.dkr.ecr.us-east-1.amazonaws.com/apps/orders-api:2e25dd5b5054@sha256:4d8c34cfa90fce73a9f92943021f01f8d576462688b08c381574fd7a90dcaa60
+image: 889384902110.dkr.ecr.us-east-1.amazonaws.com/apps/orders-api:e88543e0b667@sha256:dcb7a11f8f51d0479e1a81ed4ddf9864b5e0e4355b99067a872ae6c4dfbf73f8
 
 route:
   path: /orders-api

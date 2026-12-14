@@ -1,0 +1,9 @@
+# teste-templates (github.com/gulinux86/teste-templates), team platform, onboarded by platform-gitops'
+# onboard-app. Platform defaults from charts/service; only what is its own here.
+#
+# `image:` is written by the service's release pipeline (ci-templates'
+# service-release): every push to its main opens a pull request changing it.
+image: 889384902110.dkr.ecr.us-east-1.amazonaws.com/apps/teste-templates:d22616bc3874@sha256:5da4d1754c0cca208decdf9196bd414d1e730d893745bb582b88656e21bdc460
+
+route:
+  path: /teste-templates

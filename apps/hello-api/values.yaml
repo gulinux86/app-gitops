@@ -8,3 +8,5 @@
 image: 889384902110.dkr.ecr.us-east-1.amazonaws.com/apps/hello-api:2d2cb8b0418c@sha256:3dd9e0f34188aedc204d14ac16a85d473d12e7fd31452f43561f50a1c1ce8eaf
 route:
   path: /hello
+  additionalPaths:
+    - /hello-api-v2

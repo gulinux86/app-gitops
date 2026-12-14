@@ -1,5 +1,7 @@
 # app-gitops
 
+[Português](README.pt.md) · English
+
 Applications, delivered by Argo CD. Everything that extends the cluster lives in
 [`platform-gitops`](https://github.com/gulinux86/platform-gitops); the cluster itself
 in [`eks-terraform`](https://github.com/gulinux86/eks-terraform).

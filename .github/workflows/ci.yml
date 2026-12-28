@@ -81,12 +81,17 @@ jobs:
       - name: Render — schema and chart guards
         run: ./scripts/ci/render.sh "$RUNNER_TEMP/rendered"
 
+      # The schemas are pinned, so one copy serves every run: main's cache, saved the first
+      # time this file changes, is the one pull requests read. A kind used after that is
+      # downloaded by each run until the key changes.
+      - name: Schema cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/schemas
+          key: schemas-${{ hashFiles('.github/workflows/ci.yml') }}
+
       - name: Kubernetes and CRD schemas
-        run: |
-          kubeconform -strict -summary -output text \
-            -kubernetes-version "$KUBERNETES_SCHEMA_VERSION" \
-            -schema-location default -schema-location "$CRD_SCHEMAS" \
-            "$RUNNER_TEMP/rendered"
+        run: ./scripts/ci/schemas.sh "$RUNNER_TEMP/schemas" "$RUNNER_TEMP/rendered"
 
       - name: Repository rules and images
         run: python3 scripts/ci/check.py "$RUNNER_TEMP/rendered" --registry

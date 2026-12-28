@@ -1,0 +1,16 @@
+# teste-node (github.com/gulinux86/teste-node), team platform, onboarded by platform-gitops'
+# onboard-app. Platform defaults from charts/service; only what is its own here.
+#
+# `image:` is written by the service's release pipeline (ci-templates'
+# service-release): every push to its main opens a pull request changing it.
+image: 889384902110.dkr.ecr.us-east-1.amazonaws.com/apps/teste-node:2ecc73b5d88e@sha256:43a503002e156e05d716cc16136a4a5b3e47be5cc648cf01c9631dd9fd1e2a78
+
+route:
+  path: /teste-node
+
+# The runtime's memory (node): request equals limit, as the chart requires.
+resources:
+  requests:
+    memory: 128Mi
+  limits:
+    memory: 128Mi

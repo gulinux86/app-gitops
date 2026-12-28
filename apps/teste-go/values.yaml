@@ -1,9 +1,0 @@
-# teste-go (github.com/gulinux86/teste-go), team platform, onboarded by platform-gitops'
-# onboard-app. Platform defaults from charts/service; only what is its own here.
-#
-# `image:` is written by the service's release pipeline (ci-templates'
-# service-release): every push to its main opens a pull request changing it.
-image: 889384902110.dkr.ecr.us-east-1.amazonaws.com/apps/teste-go:50ce84ba2f06@sha256:73afb19c22b1dfb1ce77ef2251ec33c8fce276b5d336d3bf1588ceb69c7ed5fd
-
-route:
-  path: /teste-go

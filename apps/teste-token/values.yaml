@@ -1,9 +1,0 @@
-# teste-token (github.com/gulinux86/teste-token), team platform, onboarded by platform-gitops'
-# onboard-app. Platform defaults from charts/service; only what is its own here.
-#
-# `image:` is written by the service's release pipeline (ci-templates'
-# service-release): every push to its main opens a pull request changing it.
-image: 889384902110.dkr.ecr.us-east-1.amazonaws.com/apps/teste-token:0763307d657f@sha256:4f2b4a100c34af1986f1ce8547121c1983936f5bc1572a5ec7469457ecb5e8bc
-
-route:
-  path: /teste-token

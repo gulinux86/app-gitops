@@ -1,0 +1,17 @@
+# shipping-api (github.com/gulinux86/shipping-api), team platform, onboarded by platform-gitops'
+# onboard-app. Platform defaults from charts/service; only what is its own here.
+#
+# `image:` is written by the service's release pipeline (ci-templates'
+# service-release): every push to its main opens a pull request changing it.
+image: 889384902110.dkr.ecr.us-east-1.amazonaws.com/apps/shipping-api:8444f60887d7@sha256:7b7b9832afe02a25a99ab7ceb768bbe75b7047e184628f63194e090597d879d2
+
+route:
+  path: /shipping-api
+
+# Asked for at onboarding, or what python needs; what is not here is the chart's.
+# Memory: request equals limit, as the chart requires.
+resources:
+  requests:
+    memory: 128Mi
+  limits:
+    memory: 128Mi
